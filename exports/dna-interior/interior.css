@@ -78,3 +78,10 @@ p.sig{font-weight:700;color:__ACC__;font-size:12pt;margin-top:6pt;text-align:rig
 .foot b{font-size:10.5pt;color:__TEAL__;font-weight:700}
 .foot s{width:1pt;height:11pt;background:__GOLD__;text-decoration:none}
 .foot.l{left:48pt;flex-direction:row-reverse}.foot.r{right:48pt}
+
+.pg.copy .wrap{justify-content:flex-end;align-items:flex-end;bottom:90pt}
+.cp{width:100%;text-align:right}
+.cpt{font-weight:700;font-size:13pt;color:#0f4a50}
+.cpa{font-size:11pt;margin:2pt 0 14pt}
+.cp p{font-size:9pt;line-height:14pt;text-align:right}
+.isbn{margin-top:12pt;font-size:10pt;letter-spacing:.3pt;font-weight:400;direction:ltr;text-align:right;color:__INK__}

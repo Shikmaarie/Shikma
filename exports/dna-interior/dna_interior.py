@@ -83,7 +83,12 @@ def chapter_head(label,title):
 # 1 title page
 logo64=base64.b64encode(open("build/logo_teal.png","rb").read()).decode()
 add("title",f'<div class="tp"><h1>ה-DNA היומי</h1><div class="tps">משפט אחד ומשימה אחת, בכל יום</div><div class="tps2">365 ימים. עד 10 דקות ביום. היום, לא מחר.</div><img class="logo" src="data:image/png;base64,{logo64}"></div>')
-# 2 TOC placeholder (filled later)
+# 2 copyright page (verso of the title page; the ISBN must be printed here per the ISBN agency letter)
+add("copy",'<div class="cp"><div class="cpt">ה-DNA היומי</div><div class="cpa">רחלי חדד</div>'
+    '<p>כל הזכויות שמורות. אין להעתיק, לשכפל או להפיץ חלק כלשהו מהספר ללא אישור בכתב מהמחברת.</p>'
+    '<div class="ph">[להשלים לפני ההדפסה: שנת הוצאה, הוצאה לאור, בית דפוס, עריכה ועיצוב]</div>'
+    '<div class="isbn">ISBN 978-965-596-771-5</div></div>')
+# 3 TOC placeholder (filled later)
 toc_idx=add("toc","__TOC__")
 # intro
 front_open=add("opener",opener("לפני שמתחילים",""),)
@@ -128,6 +133,7 @@ for m in months:
 # closing
 cl=closing
 sig_i=cl.index("רחלי")
+closing_idx=len(pages)+1
 body=chapter_head("סיום","ומה עכשיו?")
 rest=[x for x in cl[:sig_i]]
 first=rest[0]; others=rest[1:]
@@ -146,7 +152,7 @@ add("end",f'<div class="tp end"><img class="logo" src="data:image/png;base64,{lo
 if len(pages)%2: add("blank","")
 
 # TOC
-rows=[("הקדמה","לפני שמתחילים",front_open)]+[(f"חודש {m['n']}",f"{m['name']} · {m['theme']}",mpage[m['n']]) for m in months]+[("סיום","ומה עכשיו?",len(pages)-3)]
+rows=[("הקדמה","לפני שמתחילים",front_open)]+[(f"חודש {m['n']}",f"{m['name']} · {m['theme']}",mpage[m['n']]) for m in months]+[("סיום","ומה עכשיו?",closing_idx)]
 toc='<h1 class="tt1">תוכן העניינים</h1><div class="toc">'+"".join(f'<div class="tr"><span class="tl">{E(a)}</span><span class="tm">{E(b)}</span><span class="tp2">{n}</span></div>' for a,b,n in rows)+'</div>'
 pages[toc_idx-1]["html"]=toc
 
